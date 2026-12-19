@@ -20,12 +20,7 @@ This is a **partial research release**. It contains the algorithms below, withou
 
 ### RG-PLM
 
-The release exposes two **alternative** paths:
-
-- `build_k4_pseudo_info` takes `pred_boxes`, `pred_labels`, `pred_scores`, `spcra_reliability` and a caller-provided Boolean `spcra_k4_accepted` vector. `SCORE_THRESH` and `NEG_THRESH` are ten-class vectors. The caller decides acceptance; the negative threshold controls which additional rows are retained with negative class IDs. Reliability and velocity remain aligned with each row.
-- `apply_rg_plm` operates on `[box7, signed class, score]` rows. It either scales scores by `(1 - blend) + blend * reliability` or filters by a reliability threshold. Optional low-reliability caps use class IDs. Use the returned mask to select aligned metadata.
-
-The K4 path does not automatically rescale pseudo-label scores.
+RG-PLM organizes pseudo-labels for each sample. Each record stores box geometry, a signed class ID and a confidence score, with aligned reliability and velocity values.
 
 ### SG-DFA
 
